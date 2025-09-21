@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Girasol</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  background: linear-gradient(#0a0a30,#1a1a50);
+  position:relative;
+  color:white;
+}
+
+/* Textos */
+.texto-arriba,.texto-abajo{
+  font-weight:bold;
+  text-shadow:0 0 10px #fff, 0 0 20px #ffd;
+}
+.texto-arriba{ font-size:28px; margin-bottom:20px; }
+.texto-abajo{ font-size:22px; margin-top:20px; }
+
+/* Flor */
+.flor{
+  position:relative;
+  width:260px;
+  height:260px;
+  animation:balanceo 4s ease-in-out infinite;
+  z-index:2;
+}
+.petalo{
+  position:absolute;
+  width:60px;
+  height:100px;
+  background: radial-gradient(circle at top, #ffa500, #ff8c00);
+  border-radius:1000%;
+  top:15%;
+  left:40%;
+  transform-origin:center bottom;
+  z-index:1;
+  box-shadow: 0 0 40px rgba(255,255,180,0.4), inset 0 0 20px rgba(255,255,220,0.3);
+}
+.petalo:nth-child(1){transform:rotate(0deg) translateY(-50px);}
+.petalo:nth-child(2){transform:rotate(20deg) translateY(-50px);}
+.petalo:nth-child(3){transform:rotate(40deg) translateY(-50px);}
+.petalo:nth-child(4){transform:rotate(60deg) translateY(-50px);}
+.petalo:nth-child(5){transform:rotate(80deg) translateY(-50px);}
+.petalo:nth-child(6){transform:rotate(100deg) translateY(-50px);}
+.petalo:nth-child(7){transform:rotate(120deg) translateY(-50px);}
+.petalo:nth-child(8){transform:rotate(140deg) translateY(-50px);}
+.petalo:nth-child(9){transform:rotate(160deg) translateY(-50px);}
+.petalo:nth-child(10){transform:rotate(180deg) translateY(-50px);}
+.petalo:nth-child(11){transform:rotate(200deg) translateY(-50px);}
+.petalo:nth-child(12){transform:rotate(220deg) translateY(-50px);}
+.petalo:nth-child(13){transform:rotate(240deg) translateY(-50px);}
+.petalo:nth-child(14){transform:rotate(260deg) translateY(-50px);}
+.petalo:nth-child(15){transform:rotate(280deg) translateY(-50px);}
+.petalo:nth-child(16){transform:rotate(300deg) translateY(-50px);}
+.petalo:nth-child(17){transform:rotate(320deg) translateY(-50px);}
+.petalo:nth-child(18){transform:rotate(340deg) translateY(-50px);}
+.centro{
+  position:absolute;
+  width:120px;
+  height:120px;
+  background: radial-gradient(circle,#000000 30%,#000000 90%);
+  border-radius:50%;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  z-index:2;
+  box-shadow: 0 0 50px rgba(255,255,180,0.5);
+}
+.tallo{
+  width:30px;
+  height:250px;
+  background:linear-gradient(#0d730d,#046b04);
+  margin:0 auto;
+  position:relative;
+  top:-30px;
+  border-radius:10px;
+  z-index:1;
+}
+.hoja{
+  position:absolute;
+  width:90px;
+  height:60px;
+  background:radial-gradient(circle at center,#4caf50,#0f700f);
+  border-radius:50%;
+  top:90px;
+  z-index:0;
+}
+.hoja.izquierda{left:-80px;transform:rotate(-20deg);}
+.hoja.derecha{right:-80px;transform:rotate(20deg);}
+@keyframes balanceo{0%,100%{transform:rotate(0deg);}25%{transform:rotate(3deg);}50%{transform:rotate(0deg);}75%{transform:rotate(-3deg);}}
+
+/* Luna */
+.moon{
+  position:absolute;
+  top:-200px;
+  right:-200px;
+  width:600px;
+  height:600px;
+  background: radial-gradient(circle,#ffffcc,#ddddbb);
+  border-radius:50%;
+  box-shadow:0 0 100px rgba(255,255,200,0.6);
+  z-index:-1;
+}
+
+/* Emojis */
+#contenedor-emojis {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+.emoji{
+  position:absolute;
+  font-size:18px;
+  animation: subir 6s linear forwards;
+  pointer-events:none;
+}
+@keyframes subir{
+  0%{transform:translateY(0) scale(1); opacity:1;}
+  100%{transform:translateY(110vh) scale(1.5); opacity:0;}
+}
+
+/* Estrellas normales (más pequeñas) */
+.estrella{
+  position:absolute;
+  border-radius:50%;
+  background:white;
+  opacity:0;
+  animation-name: parpadeoEstrella;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes parpadeoEstrella{
+  0%{opacity:0;}
+  50%{opacity:1;}
+  100%{opacity:0;}
+}
+
+/* Estrellas fugaces (más grandes y brillantes) */
+.fugaz{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:white;
+  border-radius:50%;
+  opacity:1;
+  pointer-events:none;
+  filter: drop-shadow(0 0 5px white) drop-shadow(0 0 8px white);
+}
+</style>
+</head>
+<body>
+
+<div class="texto-arriba">Un pequeño detalle con un gran significado</div>
+
+<div class="flor">
+  <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+  <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+  <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+  <div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+  <div class="petalo"></div><div class="petalo"></div>
+  <div class="centro"></div>
+</div>
+
+<div class="tallo"><div class="hoja izquierda"></div><div class="hoja derecha"></div></div>
+
+<div class="texto-abajo">Luz, energía y la belleza de la naturaleza</div>
+<div class="moon"></div>
+<div id="contenedor-emojis"></div>
+
+<script>
+// Emojis cayendo
+const emojis=["❤","💛","🌼","⭐"];
+function crearEmoji(){
+  const e=document.createElement("div");
+  e.classList.add("emoji");
+  e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.fontSize=(10+Math.random()*30)+"px";
+  e.style.animationDuration=(3+Math.random()*4)+"s";
+  document.getElementById("contenedor-emojis").appendChild(e);
+  setTimeout(()=>{e.remove();},10000);
+}
+setInterval(crearEmoji,300);
+
+// Estrellas normales (pequeñas)
+function crearEstrellas(){
+  for(let i=0;i<150;i++){
+    const e=document.createElement("div");
+    e.classList.add("estrella");
+    e.style.left=Math.random()*window.innerWidth+"px";
+    e.style.top=Math.random()*window.innerHeight+"px";
+    const size=Math.random()*2 + 2; // más pequeñas
+    e.style.width=size+"px";
+    e.style.height=size+"px";
+    e.style.animationDuration=(5+Math.random()*7)+"s";
+    document.body.appendChild(e);
+  }
+}
+crearEstrellas();
+
+// Estrellas fugaces mejoradas
+function crearFugaces(){
+  for(let i=0;i<3;i++){ // 3 cada 500ms -> aprox 12 cada 5s
+    const f=document.createElement("div");
+    f.classList.add("fugaz");
+    f.style.width = (10 + Math.random()*5)+"px"; // un poco más grandes
+    f.style.height = f.style.width;
+    f.style.left = Math.random()*200 + "px";
+    f.style.top = Math.random()*100 + "px";
+    document.body.appendChild(f);
+
+    const duracion = 1000 + Math.random()*500;
+    const distanciaX = window.innerWidth + 100;
+    const distanciaY = window.innerHeight / 2 + Math.random()*100;
+
+    f.animate([
+      {transform:"translate(0px,0px)", opacity:1},
+      {transform:`translate(${distanciaX}px, ${distanciaY}px)`, opacity:0}
+    ], {duration:duracion, easing:"linear"});
+
+    setTimeout(()=>{f.remove()}, duracion);
+  }
+}
+setInterval(crearFugaces,500);
+</script>
+</body>
+</html>
